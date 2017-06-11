@@ -69,6 +69,7 @@ command /line1:
             play coloured dust at location of {_turtle}
         remove {_turtle}
 ```
+We have successfully created a particle line that goes in a specific direction and has a length of 10 blocks.
 
 ***
 
