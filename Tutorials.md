@@ -1,6 +1,8 @@
 # Tutorials
-[[A line|#a-line]]
-## A line
+[A particle line](#a-particle-line)
+[[B particle line|#b-particle-line]]
+
+## A particle line
 This is a very straight forward tutorial that teaches you how to make a particle line using turtles. To goal is to make a 10 block long particle line in different directions.
 
 First we have to register a command and create a new turtle. We use a player as the reference point as this will make it easier to see the particle line. You can of course create the turtle wherever you wish to.
