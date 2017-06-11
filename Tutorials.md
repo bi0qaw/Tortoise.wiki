@@ -1,8 +1,10 @@
 # Tutorials
-[A particle line](#a-particle-line)
-[[B particle line|#b-particle-line]]
+* [Particle Line](#particle-line)
+* [Particle Circle](#particle-circle)
 
-## A particle line
+***
+
+## Particle Line
 This is a very straight forward tutorial that teaches you how to make a particle line using turtles. To goal is to make a 10 block long particle line in different directions.
 
 First we have to register a command and create a new turtle. We use a player as the reference point as this will make it easier to see the particle line. You can of course create the turtle wherever you wish to.
@@ -53,4 +55,21 @@ command /line1:
             play coloured dust at location of {_turtle}
         remove {_turtle}
 ```
-We created a curve! And all of this without doing any fancy maths. You just move the turtle a little bit, rotate it and the display the particles. Then you move the turtle again a little bit, rotate and show particles... This is very intuitive and is much like, for example, a car that makes a curve. Every time it moves a little bit forward it also changes slightly its direction. 
+We created a curve! And all of this without doing any fancy maths. You just move the turtle a little bit, rotate it and the display the particles. Then you move the turtle again a little bit, rotate and show particles... This is very intuitive and is much like, for example, a car that makes a curve. Every time it moves a little bit forward it also changes slightly its direction.
+
+But lets go back to the straight line. What if we want the player to "shoot" a line of particles? Right now the line goes in the x- or z-direction, but we want it to go in the direction the player is facing. We can do this by aligning the turtle. First we make a vector that goes from the player to the location 1 in front of the player. This vector points now in the direction of the player's facing. We align then the forward axis of the turtle with this vector. The final code looks like this
+```
+command /line1:
+    trigger:
+        set {_turtle} to new turtle at player
+        set {_vector} to vector from player to location 1 in front of player
+        align forward axis of {_turtle} with {_vector}
+        loop 10 times:
+            move {_turtle} by 1, 0, 0
+            play coloured dust at location of {_turtle}
+        remove {_turtle}
+```
+
+***
+
+## Particle Circle
