@@ -4,7 +4,7 @@ Turtles form the core of Tortoise. A turtle is an invisible entity that you can 
 * [Creation](#creation)
 * [Movement](#movement)
 * [Rotation](#rotation)
-* [Inheritance] (#inheritance)
+* [Inheritance](#inheritance)
 
 ## Creation
 The syntax to spawn a new turtle is as follows
