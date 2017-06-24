@@ -34,22 +34,22 @@ The third and final movement command allows the turtle to be moved by a vector. 
 set {_vector} to vector 1, -2, 3
 move {_turtle} by {_vector}
 ```
-Note that these movements depend on the orientation of the turtle! If the turtle is looking in the y-direction it will move along the y-axis if you execute `move {_turtle} 1, 0, 0`. 
+Note that these movements depend on the orientation of the turtle! If the turtle is looking in the y-direction it will move along the y-axis if you execute `move {_turtle} 1, 0, 0`. So you should always remember that the orientation of the turtle determines what it considers as forward, upward and right and not the minecraft coordinate system.
 
 ***
 
 ## Orientation
 We have three different options to control the orientation of a turtle
 ```
-rotate %turtles% by %number (x-axis)%, %number (y-axis)%, %number (z-axis)%
+rotate %turtles% by %number (forward-axis)%, %number (upward-axis)%, %number (right-axis)%
 rotate %turtles% by %vectors%
 align (forward|backward|upward|downward|right[ward]|left[ward])(-| )axis of %turtles% with %vector%
 ```
-The first command rotates a turtle around the x-, y- and z-axis. So if you want to make the turtle look into the z-direction instead of the x-direction you would execute the following code
+The first command rotates a turtle around the forward-, upward- and right-axis. So if you want to make the turtle look into the z-direction instead of the x-direction you would execute the following code
 ```
 rotate {_turtle} by 0, 90, 0
 ```
-This rotates the turtle by 90 degree around the y-axis. A second option would be to rotate the turtle by a vector. This vector works exactly the same way as in the movement expression. To achieve the orientation from x-direction to z-direction the following lines can be executed
+This rotates the turtle by 90 degree around the upward-axis (which is the y-axis by default). A second option would be to rotate the turtle by a vector. This vector works exactly the same way as in the movement expression. To achieve the orientation from x-direction to z-direction the following lines can be executed
 ```
 set {_vector} to vector 0, 90, 0
 rotate {_turtle} by {_vector}
