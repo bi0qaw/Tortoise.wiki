@@ -4,6 +4,7 @@ Turtles form the core of Tortoise. A turtle is an invisible entity that you can 
 * [Creation](#creation)
 * [Movement](#movement)
 * [Rotation](#rotation)
+* [Inheritance] (#inheritance)
 
 ## Creation
 The syntax to spawn a new turtle is as follows
@@ -85,5 +86,35 @@ set {_vector} to vector -1, 2, -3
 set {_location} to location {_vector} from {_turtle}
 ```
 
- 
+***
 
+##Inheritance
+Sometimes you want to be able to manipulate multiple turtles at once. You could obviously achieve this by looping over a list of turtles and manipulate each one individually. But this is a real pain and in some scenarios very complicated. A much simpler method is to *connect* turtles with each other. Imagine we have two turtles: Turtle 1 and Turtle 2. And we want that Turtle 2 follows all movements of Turtle 1. This is done by executing the following code:
+```
+set {_turtle1} to new turtle at player
+set {_turtle2} to new turtle at player
+set parent of {_turtle2} to {_turtle1}
+```
+Turtle 1 is now the parent of Turtle 2. This means that Turtle 2 will follow all movements and rotations of Turtle 1. Note that this *inheritance* is only limited to movements and rotations and other properties such as *functions* and *heartbeat* are not inherited. Let's see how this inheritance works. The following code moves both turtles 1 block forward:
+```
+move {_turtle1} by 1, 0, 0
+```
+Turtle 2 will follow the movement of Turtle 1 as the latter is the parent of Turtle 2. However, the next piece of code will only move Turtle 2:
+```
+move {_turtle2} by 1, 0, 0
+``` 
+Turtle 1 will not move as Turtle 2 is only its child and not a parent. The basic idea of inheritance is that the child keeps always the same position relative to the parent. The turtles do not have to be at the same location for inheritance to work. This is illustrated by the following example:
+```
+set {_turtle1} to new turtle at player
+set {_turtle2} to new turtle at location 10 in front of player
+set parent of {_turtle2} to {_turtle1}
+move {_turtle1} by 1, 0, 0
+``` 
+This script creates two turtles, Turtle 1 at the player and Turtle 2 ten blocks in front of the player. Turtle 1 is set as the parent of Turtle 2, thus the latter one inherits all movements. If Turtle 1 is not moved one block forward, Turtle 2 follows this movement. It is important that the children always follow the movement in the orientation of the parent! Imagine that Turtle 1 is oriented along the x-axis and Turtle 2 along the z-axis. If Turtle 1 moves now one block forward (1 block in the positive x-direction), Turtle 2 would not move one block forward from its orientation (1 block forward in the positive z-direction), but follow the movement of Turtle 1 and move one block along the x-axis. Inheritance of rotations works in a similar way. The concept of keeping relative positions is respected. So if Turtle 2 is ten blocks in front of Turtle 1 it will stay ten blocks in front of it no matter what happens. This is shown by the following example:
+```
+set {_turtle1} to new turtle at player
+set {_turtle2} to new turtle at location 10, 0, 0 from {_turtle1}
+set parent of {_turtle2} to {_turtle1}
+rotate {_turtle1} by 0, 90, 0
+```
+First, Turtle 1 is created and oriented along the x-axis (by default). Then a second turtle, Turtle 2, is created and its parent set to Turtle 1. Note that Turtle 2 is created 10 blocks in front of Turtle 1. Finally, Turtle 1 is rotated by 90 degrees around the y-axis. This will change the orientation of Turtle 1 but not actually change its position. Turtle 1 will now be oriented along the z-axis instead of the x-axis. Turtle 2 however will try to stay 10 blocks in front of Turtle 1! This means that it has to move! It will now be 10 blocks in front of Turtle 1 along the z-axis and not the x-axis!!! By default it will not rotate itself during this movement. So it will stay oriented along the x-axis. This behaviour can be controlled with the `%turtle% follows rotation of parent` expression which can be set to *True* or *False*. If it is set the True, Turtle 2 will also change its orientation to face the z-axis.
