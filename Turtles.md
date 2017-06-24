@@ -88,7 +88,7 @@ set {_location} to location {_vector} from {_turtle}
 
 ***
 
-##Inheritance
+## Inheritance
 Sometimes you want to be able to manipulate multiple turtles at once. You could obviously achieve this by looping over a list of turtles and manipulate each one individually. But this is a real pain and in some scenarios very complicated. A much simpler method is to *connect* turtles with each other. Imagine we have two turtles: Turtle 1 and Turtle 2. And we want that Turtle 2 follows all movements of Turtle 1. This is done by executing the following code:
 ```
 set {_turtle1} to new turtle at player
